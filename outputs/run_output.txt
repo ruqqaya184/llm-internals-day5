@@ -1,0 +1,118 @@
+========================================================================
+PART A: Temperature / Top-k / Top-p over a toy next-token distribution
+========================================================================
+
+Sentence so far: "The cat sat on the ___"
+Vocabulary: ['mat', 'floor', 'roof', 'chair', 'moon', 'table', 'sofa', 'grass']
+Raw logits: [ 2.8  1.6  0.4  1.1 -1.5  0.9  1.3  0.2]
+
+--- Baseline softmax (temperature = 1.0, no filtering) ---
+  mat      0.4914  ###################
+  floor    0.1480  #####
+  sofa     0.1096  ####
+  chair    0.0898  ###
+  table    0.0735  ##
+  roof     0.0446  #
+  grass    0.0365  #
+  moon     0.0067  
+  => sampled token: 'floor'
+
+--- Temperature = 0.3 ---
+  mat      0.9701  ######################################
+  floor    0.0178  
+  sofa     0.0065  
+  chair    0.0034  
+  table    0.0017  
+  roof     0.0003  
+  grass    0.0002  
+  moon     0.0000  
+  => sampled token: 'mat'
+
+--- Temperature = 1.0 ---
+  mat      0.4914  ###################
+  floor    0.1480  #####
+  sofa     0.1096  ####
+  chair    0.0898  ###
+  table    0.0735  ##
+  roof     0.0446  #
+  grass    0.0365  #
+  moon     0.0067  
+  => sampled token: 'floor'
+
+--- Temperature = 1.8 ---
+  mat      0.3052  ############
+  floor    0.1567  ######
+  sofa     0.1327  #####
+  chair    0.1187  ####
+  table    0.1062  ####
+  roof     0.0805  ###
+  grass    0.0720  ##
+  moon     0.0280  #
+  => sampled token: 'roof'
+
+--- Top-k, k = 1 ---
+  mat      1.0000  ########################################
+  => sampled token: 'mat'
+
+--- Top-k, k = 3 ---
+  mat      0.6560  ##########################
+  floor    0.1976  #######
+  sofa     0.1464  #####
+  => sampled token: 'mat'
+
+--- Top-k, k = 8 ---
+  mat      0.4914  ###################
+  floor    0.1480  #####
+  sofa     0.1096  ####
+  chair    0.0898  ###
+  table    0.0735  ##
+  roof     0.0446  #
+  grass    0.0365  #
+  moon     0.0067  
+  => sampled token: 'mat'
+
+--- Top-p (nucleus), p = 0.5 ---
+  mat      0.7685  ##############################
+  floor    0.2315  #########
+  => sampled token: 'mat'
+
+--- Top-p (nucleus), p = 0.9 ---
+  mat      0.5386  #####################
+  floor    0.1622  ######
+  sofa     0.1202  ####
+  chair    0.0984  ###
+  table    0.0806  ###
+  => sampled token: 'mat'
+
+--- Top-p (nucleus), p = 1.0 ---
+  mat      0.4914  ###################
+  floor    0.1480  #####
+  sofa     0.1096  ####
+  chair    0.0898  ###
+  table    0.0735  ##
+  roof     0.0446  #
+  grass    0.0365  #
+  moon     0.0067  
+  => sampled token: 'mat'
+
+Observations:
+  - Low temperature (0.3) concentrates almost all probability on the
+    single best token ('mat'), making output nearly deterministic.
+  - High temperature (1.8) flattens the distribution, giving unlikely
+    tokens like 'moon' a real chance of being sampled -- more diverse
+    but less reliable output.
+  - Top-k=1 is equivalent to greedy decoding (always picks 'mat').
+    Top-k=8 keeps the whole vocabulary (no filtering, since len=8).
+  - Top-p=0.5 keeps only the smallest set of tokens whose cumulative
+    probability reaches 50% (usually just 'mat' and 'floor'), while
+    top-p=1.0 keeps everything -- top-p adapts how many tokens are
+    kept based on how confident the model is, unlike top-k's fixed count.
+
+========================================================================
+PART B: Same strategies applied through the real OpenAI API
+========================================================================
+
+[skipped] OPENAI_API_KEY environment variable is not set.
+Set it with:  export OPENAI_API_KEY="sk-..."
+
+Done.

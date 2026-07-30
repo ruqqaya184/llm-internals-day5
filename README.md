@@ -28,6 +28,20 @@ strategies, and a study of emergent capabilities in large models.
   large models without being explicitly trained for them.
 
 ## Project Structure
+```
+llm-internals-day5/
+├── README.md                                    <- you are here
+├── requirements.txt                              <- Python deps (numpy, openai)
+├── notes/
+│   ├── 01_llm_training_pipeline.md               <- raw data to production model, stage by stage
+│   ├── 02_next_token_prediction_walkthrough.md    <- tokenize -> predict -> sample -> repeat
+│   ├── 03_architecture_comparison.md              <- GPT vs BERT vs T5, when to use each
+│   └── 04_emergent_capabilities.md                <- 5 documented emergent behaviors
+├── src/
+│   └── sampling_strategies.py                     <- temperature/top-k/top-p, from scratch + OpenAI API
+└── outputs/
+    └── run_output.txt                              <- captured console output from running the script
+```
 ## Tasks Completed
 
 1. Training pipeline study - documented all six stages (raw data,
